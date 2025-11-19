@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Irrigation Data History</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>📊 Irrigation Data History</h1>
+
+    <table border ="1" cellspacing="0" cellpadding="6">
+        <tr style="background-color:#008CBA; color:white;">
+            <th>ID</th>
+            <th>Timestamp</th>
+            <th>Moisture (%)</th>
+            <th>Temperature (°C)</th>
+            <th>Tank Level (%)</th>
+            <th>Weather</th>
+            <th>Pump</th>
+            <th>Mode</th>
+        </tr>
+        {% for row in logs %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>{{ row[6] }}</td>
+            <td>{{ row[7] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/"><button>⬅ Back to Dashboard</button></a>
+    <a href="/download"><button>⬇ Download CSV</button></a>
+</body>
+</html>

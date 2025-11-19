@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Irrigation Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        async function fetchData() {
+            const res = await fetch('/data');
+            const data = await res.json();
+            document.getElementById('moisture').innerText = data.moisture + " %";
+            document.getElementById('temperature').innerText = data.temperature + " °C";
+            document.getElementById('tank').innerText = data.tank_level + " %";
+            document.getElementById('weather').innerText = data.weather;
+            document.getElementById('pump').innerText = data.pump_status;
+            document.getElementById('mode').innerText = data.mode;
+
+            const logBox = document.getElementById('logs');
+            logBox.innerHTML = data.logs.map(l => `<p>${l}</p>`).join('');
+        }
+
+        async function changeMode(newMode) {
+            await fetch('/mode', { 
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify({ mode: newMode }) 
+            });
+        }
+
+        async function controlPump(status) {
+            await fetch('/control', { 
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify({ status: status }) 
+            });
+        }
+
+        setInterval(fetchData, 3000);
+        window.onload = fetchData;
+    </script>
+</head>
+<body>
+    <h1>🌾 Smart Irrigation Monitoring System</h1>
+
+    <div class="dashboard">
+        <div class="card"><h3>Soil Moisture</h3><p id="moisture"></p></div>
+        <div class="card"><h3>Temperature</h3><p id="temperature"></p></div>
+        <div class="card"><h3>Tank Level</h3><p id="tank"></p></div>
+        <div class="card"><h3>Weather</h3><p id="weather"></p></div>
+        <div class="card"><h3>Pump Status</h3><p id="pump"></p></div>
+        <div class="card"><h3>Mode</h3><p id="mode"></p></div>
+    </div>
+
+    <div class="controls">
+        <button onclick="changeMode('AUTO')">AUTO Mode</button>
+        <button onclick="changeMode('MANUAL')">MANUAL Mode</button>
+        <button onclick="controlPump('ON')">Pump ON</button>
+        <button onclick="controlPump('OFF')">Pump OFF</button>
+        <a href="/history"><button>📊 View History</button></a>
+    </div>
+
+    <div class="logs" id="logs"></div>
+
+</body>
+</html>
